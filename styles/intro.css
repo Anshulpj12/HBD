@@ -1,0 +1,1252 @@
+/* ==========================================================================
+   Dipti's Birthday Sanctuary — Acts I–III Intro, Popup & Cake Stage Styles
+   Owner: Builder C
+   Zero external fonts/assets. Responsive 1280x720 desktop & 390x844 mobile.
+   ========================================================================== */
+
+/* ---------- Safe Local Custom-Property Links to tokens.css ---------- */
+:root {
+  --intro-font-serif: var(
+    --font-display,
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif
+  );
+  --intro-font-sans: var(
+    --font-ui,
+    "Optima", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif
+  );
+  --intro-pine-deep: var(--dawn-deep, #182B26);
+  --intro-pine-mid: var(--dawn-mid, #26423A);
+  --intro-sage: var(--sage, #5E8B6B);
+  --intro-sage-soft: var(--sage-soft, #DCE9DC);
+  --intro-cream: var(--parchment, #FBF6EC);
+  --intro-cream-shade: var(--parchment-warm, #F5ECD9);
+  --intro-ink: var(--ink, #1E3326);
+  --intro-ink-soft: var(--ink-soft, #3D5546);
+  --intro-berry: var(--berry, #B33E57);
+  --intro-berry-deep: var(--berry-active, #84273C);
+  --intro-gold: var(--gold, #D49E3B);
+  --intro-gold-bright: var(--gold-bright, #F3CA68);
+  --intro-border: rgba(94, 139, 107, 0.28);
+  --intro-safe-top: var(--safe-top, env(safe-area-inset-top, 0px));
+  --intro-safe-right: var(--safe-right, env(safe-area-inset-right, 0px));
+  --intro-safe-bottom: var(--safe-bottom, env(safe-area-inset-bottom, 0px));
+  --intro-safe-left: var(--safe-left, env(safe-area-inset-left, 0px));
+}
+
+/* ---------- Parachute / Intro Canvas Backing ---------- */
+#parachute-canvas,
+.parachute-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: block;
+  z-index: var(--z-parachute, 20);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: transparent;
+}
+
+/* ---------- Shared Discreet Floating Pills ---------- */
+#intro-audio-btn,
+#cake-audio-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 244, 230, 0.34);
+  background: rgba(24, 43, 38, 0.42);
+  color: #FAF4E6;
+  font-family: var(--intro-font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(15, 29, 25, 0.18);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+#intro-audio-btn {
+  position: fixed;
+  top: calc(18px + var(--intro-safe-top));
+  right: calc(18px + var(--intro-safe-right));
+  z-index: 6;
+}
+
+.intro-audio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--intro-gold-bright);
+  box-shadow: 0 0 8px rgba(243, 202, 104, 0.72);
+  transition: background-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+}
+
+#intro-audio-btn[aria-pressed="true"] .intro-audio-dot {
+  background: rgba(251, 246, 236, 0.42);
+  box-shadow: none;
+}
+
+#cake-audio-btn {
+  border-color: rgba(30, 51, 38, 0.2);
+  background: rgba(251, 246, 236, 0.88);
+  color: var(--intro-ink);
+  box-shadow: 0 6px 18px rgba(45, 70, 56, 0.12);
+}
+
+#intro-audio-btn svg,
+#cake-audio-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+#intro-audio-btn:hover {
+  background: rgba(38, 66, 58, 0.68);
+  border-color: rgba(251, 246, 236, 0.56);
+  transform: translateY(-1px);
+}
+
+#cake-audio-btn:hover {
+  background: rgba(255, 252, 245, 0.96);
+  border-color: rgba(94, 139, 107, 0.44);
+  transform: translateY(-1px);
+}
+
+#intro-audio-btn:focus-visible {
+  outline: 3px solid var(--intro-gold-bright);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(24, 43, 38, 0.55);
+}
+
+#cake-audio-btn:focus-visible,
+#act2-yes-btn:focus-visible,
+#act2-maybe-btn:focus-visible,
+#cake-blow-btn:focus-visible,
+#cake-mic-btn:focus-visible,
+#cake-skip-btn:focus-visible,
+.candle-hit-btn:focus-visible {
+  outline: 3px solid var(--intro-berry);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(251, 246, 236, 0.82);
+}
+
+/* ==========================================================================
+   ACT I — Quiet Dawn Question (#intro-layer, #act1-panel, #act1-idle-hint)
+   ========================================================================== */
+#intro-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  z-index: var(--z-intro, 40);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(28px + var(--intro-safe-top))
+    calc(22px + var(--intro-safe-right))
+    calc(32px + var(--intro-safe-bottom))
+    calc(22px + var(--intro-safe-left));
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 420ms ease, visibility 420ms ease;
+}
+
+#intro-layer.is-hidden,
+#intro-layer.is-fading,
+#intro-layer[hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#intro-layer.is-hidden,
+#intro-layer[hidden] {
+  visibility: hidden;
+}
+
+/* Subtle radial dawn warmth vignette sitting softly over canvas */
+#intro-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 64% 48% at 50% 48%,
+    rgba(252, 233, 182, 0.08) 0%,
+    rgba(24, 43, 38, 0) 68%,
+    rgba(12, 24, 21, 0.24) 100%
+  );
+  pointer-events: none;
+}
+
+/* Optional SVG fern silhouettes if rendered inside #intro-layer */
+.intro-fern {
+  position: absolute;
+  bottom: -10px;
+  width: clamp(140px, 24vw, 310px);
+  height: auto;
+  color: rgba(16, 32, 27, 0.62);
+  pointer-events: none;
+  transform-origin: bottom center;
+  opacity: 0.72;
+  will-change: transform;
+}
+
+.intro-fern-left {
+  left: -18px;
+  animation: intro-fern-sway-left 7.5s ease-in-out infinite;
+}
+
+.intro-fern-right {
+  right: -18px;
+  transform: scaleX(-1);
+  animation: intro-fern-sway-right 8.4s ease-in-out infinite;
+}
+
+@keyframes intro-fern-sway-left {
+  0%, 100% { transform: rotate(-1.6deg) translateY(0); }
+  50% { transform: rotate(2.1deg) translateY(-3px); }
+}
+
+@keyframes intro-fern-sway-right {
+  0%, 100% { transform: scaleX(-1) rotate(-1.4deg) translateY(0); }
+  50% { transform: scaleX(-1) rotate(2.2deg) translateY(-3px); }
+}
+
+/* Act I Editorial Question Panel */
+#act1-panel,
+#act1-card {
+  position: relative;
+  z-index: 2;
+  max-width: min(640px, 92vw);
+  text-align: center;
+  padding: 1.5rem 1.25rem;
+  color: #FBF6EC;
+  animation: act1-rise 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+#intro-layer[data-act="2"] #act1-panel,
+#act1-panel.is-hidden,
+#act1-panel[hidden],
+#act1-card.is-hidden,
+#act1-card[hidden] {
+  display: none;
+}
+
+#act1-panel.is-exiting,
+#act1-card.is-exiting {
+  opacity: 0;
+  transform: translateY(-14px) scale(0.985);
+}
+
+#act1-panel .intro-eyebrow,
+#act1-panel .act1-eyebrow,
+#act1-card .act1-eyebrow,
+#act1-card .eyebrow {
+  margin: 0 0 0.85rem;
+  font-family: var(--intro-font-sans);
+  font-size: clamp(0.76rem, 1.3vw, 0.88rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: lowercase;
+  color: rgba(244, 232, 200, 0.88);
+}
+
+#act1-panel h1,
+#act1-panel .intro-question,
+#act1-card h1,
+#act1-card .act1-question {
+  margin: 0;
+  font-family: var(--intro-font-serif);
+  font-size: clamp(2.35rem, 6.2vw, 4.35rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  color: #FDF9EF;
+  text-shadow: 0 6px 26px rgba(10, 22, 18, 0.42);
+}
+
+/* Decorative hairline botanical divider under headline */
+#act1-panel::after,
+#act1-card::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 1px;
+  margin: 1.35rem auto 0;
+  background: linear-gradient(
+    90deg,
+    rgba(252, 233, 182, 0) 0%,
+    rgba(252, 233, 182, 0.68) 50%,
+    rgba(252, 233, 182, 0) 100%
+  );
+}
+
+@keyframes act1-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slow gentle pulse idle caption */
+#act1-idle-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + var(--intro-safe-bottom));
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  font-family: var(--intro-font-sans);
+  font-size: clamp(0.75rem, 1.4vw, 0.84rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  color: rgba(246, 239, 220, 0.78);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 550ms ease;
+}
+
+#act1-idle-hint.is-visible,
+#act1-idle-hint:not([hidden]):not(.is-hidden) {
+  opacity: 0.82;
+  animation: act1-hint-pulse 3.1s ease-in-out infinite;
+}
+
+#act1-idle-hint.is-hidden,
+#act1-idle-hint[hidden] {
+  display: none;
+}
+
+@keyframes act1-hint-pulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(-50%) translateY(-3px);
+  }
+}
+
+/* ==========================================================================
+   ACT II — Deckle Parchment Prompt Card & Peeking Pip (#act2-card)
+   ========================================================================== */
+#act2-card,
+#act2-popup {
+  position: relative;
+  z-index: 4;
+  width: min(440px, calc(100vw - 36px));
+  padding: clamp(1.9rem, 4.5vw, 2.55rem) clamp(1.5rem, 4vw, 2.25rem) clamp(1.6rem, 4vw, 2.1rem);
+  margin-top: 52px; /* room for Pip's peeking ears & waving paw above top edge */
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 56%),
+    radial-gradient(circle at 88% 90%, rgba(235, 218, 190, 0.44) 0%, rgba(235, 218, 190, 0) 52%),
+    linear-gradient(170deg, #FCF8EE 0%, var(--intro-cream) 52%, var(--intro-cream-shade) 100%);
+  color: var(--intro-ink);
+  /* Organic deckle-parchment silhouette */
+  border-radius: 18px 22px 20px 16px / 17px 15px 21px 19px;
+  border: 1px solid rgba(164, 142, 108, 0.44);
+  box-shadow:
+    0 24px 60px rgba(13, 25, 21, 0.36),
+    0 8px 18px rgba(13, 25, 21, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -8px 22px rgba(182, 158, 120, 0.14);
+  text-align: center;
+  cursor: default;
+  overflow: visible;
+  transform-origin: center 65%;
+  animation: act2-tilt-settle 620ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
+}
+
+.act2-card-inner {
+  position: relative;
+  z-index: 2;
+}
+
+#act2-card.is-hidden,
+#act2-card[hidden],
+#act2-popup.is-hidden,
+#act2-popup[hidden] {
+  display: none;
+}
+
+/* Stitched inner rule */
+#act2-card::before,
+#act2-popup::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(132, 114, 86, 0.38);
+  border-radius: 12px 15px 14px 11px / 11px 10px 14px 13px;
+  pointer-events: none;
+}
+
+/* Tiny botanical corner stamp flourish */
+#act2-card::after,
+#act2-popup::after {
+  content: "✦";
+  position: absolute;
+  bottom: 13px;
+  right: 17px;
+  font-size: 0.72rem;
+  color: rgba(176, 128, 52, 0.62);
+  pointer-events: none;
+}
+
+@keyframes act2-tilt-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.92) rotate(-2.4deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.015) rotate(0.9deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-0.35deg);
+  }
+}
+
+/* Subtle nudge when user clicks Maybe */
+#act2-card.is-nudged,
+#act2-popup.is-nudged {
+  animation: act2-gentle-wiggle 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes act2-gentle-wiggle {
+  0% { transform: rotate(-0.35deg) translateX(0); }
+  25% { transform: rotate(1.1deg) translateX(4px); }
+  55% { transform: rotate(-1.2deg) translateX(-4px); }
+  80% { transform: rotate(0.4deg) translateX(1.5px); }
+  100% { transform: rotate(-0.35deg) translateX(0); }
+}
+
+/* Peeking Pip SVG container sliding cleanly behind/above top card edge */
+#pip-peek,
+#act2-peeking-pip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 156px;
+  height: 83px;
+  transform: translate(-50%, -26px) scale(0.96);
+  opacity: 0.94;
+  pointer-events: none;
+  z-index: -1;
+  transition:
+    transform 460ms cubic-bezier(0.22, 1.32, 0.36, 1),
+    opacity 280ms ease;
+}
+
+#pip-peek svg,
+#act2-peeking-pip svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(15, 29, 25, 0.22));
+}
+
+/* Step 0: Soft ear tips peeking above stitched rim */
+#pip-peek[data-peek="0"],
+#act2-card[data-peek="0"] #pip-peek {
+  opacity: 0.94;
+  transform: translate(-50%, -26px) scale(0.96);
+}
+
+/* Step 1: Full ears + curious eyes peeking over top rim */
+#pip-peek.is-peeking,
+#pip-peek.step-1,
+#pip-peek[data-peek="1"],
+#pip-peek[data-step="1"],
+#act2-card[data-peek="1"] #pip-peek,
+#act2-card[data-step="1"] #pip-peek,
+#act2-peeking-pip.is-peeking,
+#act2-peeking-pip.step-1,
+#act2-popup[data-step="1"] #act2-peeking-pip {
+  opacity: 1;
+  transform: translate(-50%, -56px) scale(1);
+}
+
+/* Step 2: Ears, eyes, blush cheeks, nose & little mouth */
+#pip-peek.step-2,
+#pip-peek[data-peek="2"],
+#pip-peek[data-step="2"],
+#act2-card[data-peek="2"] #pip-peek,
+#act2-card[data-step="2"] #pip-peek,
+#act2-peeking-pip.step-2,
+#act2-popup[data-step="2"] #act2-peeking-pip {
+  opacity: 1;
+  transform: translate(-50%, -74px) scale(1.03) rotate(-1.6deg);
+}
+
+/* Step 3: Waves tiny paw goodbye, then tucks down to launch parachute */
+#pip-peek.step-3,
+#pip-peek.is-waving,
+#pip-peek[data-peek="3"],
+#pip-peek[data-step="3"],
+#act2-card[data-peek="3"] #pip-peek,
+#act2-card[data-step="3"] #pip-peek,
+#act2-peeking-pip.step-3,
+#act2-peeking-pip.is-waving,
+#act2-popup[data-step="3"] #act2-peeking-pip {
+  opacity: 1;
+  animation: pip-wave-bye 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Cute ear wiggle + eye blink inside peeking SVG (inner <g> avoids overriding translate) */
+#pip-peek .pip-ear-left,
+#act2-peeking-pip .pip-ear-left {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: pip-ear-twitch-l 3.8s ease-in-out infinite;
+}
+
+#pip-peek .pip-ear-right,
+#act2-peeking-pip .pip-ear-right {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: pip-ear-twitch-r 4.4s ease-in-out infinite;
+}
+
+#pip-peek .pip-eyes,
+#act2-peeking-pip .pip-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pip-blink 4.2s ease-in-out infinite;
+}
+
+#pip-peek .pip-wave,
+#pip-peek .pip-paw-wave,
+#act2-peeking-pip .pip-paw-wave {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+#pip-peek.step-3 .pip-wave,
+#pip-peek.is-waving .pip-wave,
+#pip-peek[data-peek="3"] .pip-wave,
+#act2-card[data-peek="3"] #pip-peek .pip-wave,
+#act2-card[data-step="3"] #pip-peek .pip-wave,
+#act2-peeking-pip.step-3 .pip-paw-wave,
+#act2-peeking-pip.is-waving .pip-paw-wave,
+#act2-popup[data-step="3"] #act2-peeking-pip .pip-paw-wave {
+  opacity: 1;
+  animation: pip-paw-hello 320ms ease-in-out 2;
+}
+
+@keyframes pip-ear-twitch-l {
+  0%, 84%, 100% { transform: rotate(0deg); }
+  88% { transform: rotate(-9deg); }
+  93% { transform: rotate(3deg); }
+}
+
+@keyframes pip-ear-twitch-r {
+  0%, 76%, 100% { transform: rotate(0deg); }
+  80% { transform: rotate(8deg); }
+  86% { transform: rotate(-2deg); }
+}
+
+@keyframes pip-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+
+@keyframes pip-paw-hello {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes pip-wave-bye {
+  0% { transform: translate(-50%, -74px) scale(1.03) rotate(0deg); opacity: 1; }
+  45% { transform: translate(-50%, -84px) scale(1.06) rotate(3deg); opacity: 1; }
+  100% { transform: translate(-50%, 16px) scale(0.92) rotate(-3deg); opacity: 0; }
+}
+
+/* Card Typography */
+#act2-card .act2-kicker,
+#act2-card .act2-eyebrow,
+#act2-popup .act2-eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: var(--intro-font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--intro-sage);
+}
+
+#act2-card h2,
+#act2-card .act2-title,
+#act2-popup h2,
+#act2-popup .act2-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--intro-font-serif);
+  font-size: clamp(1.85rem, 4.6vw, 2.45rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.16;
+  color: var(--intro-ink);
+}
+
+#act2-card p.act2-body,
+#act2-body,
+#act2-popup p,
+#act2-popup .act2-copy,
+#act2-subcopy {
+  margin: 0 auto 1.45rem;
+  max-width: 34ch;
+  font-family: var(--intro-font-sans);
+  font-size: clamp(0.93rem, 2.2vw, 1rem);
+  line-height: 1.56;
+  color: var(--intro-ink-soft);
+  transition: opacity 200ms ease, transform 220ms ease;
+}
+
+/* Button Row */
+.act2-actions,
+#act2-card .actions,
+#act2-popup .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Primary Berry-Rose Button (WCAG AA >= 5.5:1 with #FFFDF9) */
+#act2-yes-btn,
+#cake-blow-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(132, 39, 60, 0.32);
+  background: linear-gradient(180deg, #BE4660 0%, var(--intro-berry) 58%, var(--intro-berry-deep) 100%);
+  color: #FFFDF9;
+  font-family: var(--intro-font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 20px rgba(174, 70, 91, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  transition:
+    transform 170ms cubic-bezier(0.22, 1.3, 0.36, 1),
+    box-shadow 200ms ease,
+    filter 180ms ease;
+  touch-action: manipulation;
+}
+
+#act2-yes-btn:hover,
+#cake-blow-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px rgba(174, 70, 91, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44);
+}
+
+#act2-yes-btn:active,
+#cake-blow-btn:active,
+#cake-blow-btn.is-holding {
+  transform: translateY(1px) scale(0.975);
+  box-shadow: 0 3px 10px rgba(174, 70, 91, 0.26);
+}
+
+/* Gentle Sage Ghost Button */
+#act2-maybe-btn,
+#cake-mic-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.66rem 1.2rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(94, 132, 108, 0.42);
+  background: rgba(228, 239, 230, 0.45);
+  color: #365643;
+  font-family: var(--intro-font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: manipulation;
+}
+
+#act2-maybe-btn:hover,
+#cake-mic-btn:hover {
+  background: rgba(214, 232, 218, 0.8);
+  border-color: rgba(74, 114, 88, 0.65);
+  color: #243F30;
+  transform: translateY(-1px);
+}
+
+#act2-maybe-btn:active,
+#cake-mic-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Active Microphone Indicator */
+#cake-mic-btn.is-active {
+  background: rgba(214, 237, 221, 0.94);
+  border-color: #4D8B68;
+  color: #1F4430;
+  box-shadow: 0 0 0 0 rgba(94, 152, 116, 0.48);
+  animation: mic-soft-pulse 1.55s ease-out infinite;
+}
+
+#cake-mic-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@keyframes mic-soft-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(94, 152, 116, 0.48); }
+  70% { box-shadow: 0 0 0 10px rgba(94, 152, 116, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(94, 152, 116, 0); }
+}
+
+/* Petal Burst Micro-Animation (CSS DOM burst on "Yes, tell me") */
+.petal-burst {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.intro-petal {
+  position: absolute;
+  width: 11px;
+  height: 14px;
+  border-radius: 75% 15% 75% 15%;
+  background: var(--petal-color, #F4B6C2);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: intro-petal-fly var(--petal-dur, 900ms) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes intro-petal-fly {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--petal-tx, 60px)),
+        calc(-50% + var(--petal-ty, -90px))
+      )
+      scale(1.05)
+      rotate(var(--petal-rot, 240deg));
+  }
+}
+
+/* ==========================================================================
+   ACT III — Cake Presentation HUD (#cake-hud, #cake-banner, #candle-buttons,
+             .cake-footer, #cake-prompt, #pip-bubble, #cake-skip-btn)
+   ========================================================================== */
+#cake-hud {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  z-index: var(--z-cake-hud, 34);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 420ms ease, visibility 420ms ease;
+}
+
+#cake-hud.is-hidden,
+#cake-hud[hidden] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Unfurling Serif Hero Banner */
+#cake-banner {
+  position: fixed;
+  top: calc(clamp(16px, 4.2vh, 42px) + var(--intro-safe-top));
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px) scaleX(0.92);
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  padding: clamp(0.6rem, 1.8vw, 0.85rem) clamp(1.25rem, 3.6vw, 2.35rem);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(252, 248, 238, 0) 0%,
+    rgba(252, 248, 238, 0.72) 14%,
+    rgba(253, 249, 240, 0.86) 50%,
+    rgba(252, 248, 238, 0.72) 86%,
+    rgba(252, 248, 238, 0) 100%
+  );
+  transition:
+    opacity 620ms ease,
+    transform 760ms cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+
+#cake-banner.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scaleX(1);
+}
+
+#cake-banner h1,
+#cake-banner h2,
+#cake-banner .cake-banner-title {
+  margin: 0;
+  font-family: var(--intro-font-serif);
+  font-size: clamp(1.65rem, 4.7vw, 3.05rem);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: #263E32;
+  text-shadow: 0 2px 12px rgba(255, 250, 235, 0.9);
+}
+
+#cake-banner .cake-banner-eyebrow,
+#cake-banner .cake-banner-sub {
+  margin: 0 0 0.22rem;
+  font-family: var(--intro-font-sans);
+  font-size: clamp(0.7rem, 1.4vw, 0.8rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4D6557;
+}
+
+/* Miniature Speech Bubble Pointing to Pip (responsive safe default if JS hasn't moved it) */
+#pip-bubble {
+  position: fixed;
+  left: calc(50% - clamp(102px, 16vw, 215px));
+  top: clamp(210px, 56vh, 470px);
+  max-width: min(210px, 46vw);
+  padding: 0.62rem 0.9rem;
+  border-radius: 16px 16px 16px 5px;
+  background: rgba(253, 249, 240, 0.96);
+  border: 1px solid rgba(154, 134, 102, 0.36);
+  color: var(--intro-ink);
+  font-family: var(--intro-font-sans);
+  font-size: clamp(0.78rem, 1.8vw, 0.88rem);
+  font-weight: 500;
+  line-height: 1.38;
+  text-align: left;
+  box-shadow:
+    0 10px 26px rgba(34, 54, 44, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translate(-50%, -100%) translateY(6px) scale(0.92);
+  transform-origin: 70% 100%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    opacity 320ms ease,
+    transform 420ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+#pip-bubble.is-visible,
+#pip-bubble:not([hidden]):not(.is-hidden) {
+  opacity: 1;
+  transform: translate(-50%, -100%) translateY(0) scale(1);
+}
+
+/* Downward speech-bubble tail pointing warmly toward Pip */
+#pip-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  right: 26px;
+  width: 12px;
+  height: 12px;
+  background: rgba(253, 249, 240, 0.96);
+  border-right: 1px solid rgba(154, 134, 102, 0.36);
+  border-bottom: 1px solid rgba(154, 134, 102, 0.36);
+  transform: rotate(45deg);
+}
+
+/* Accessible Invisible Focusable Candle Hit-Buttons */
+#candle-buttons {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.candle-hit-btn,
+#candle-buttons button {
+  position: fixed;
+  padding: 0;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.candle-hit-btn:hover,
+#candle-buttons button:hover {
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(255, 244, 200, 0.28) 0%,
+    rgba(255, 244, 200, 0) 70%
+  );
+}
+
+.candle-hit-btn.is-extinguished,
+.candle-hit-btn.is-blown,
+.candle-hit-btn[aria-pressed="true"],
+.candle-hit-btn:disabled {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Bottom Cake Control Prompt Dock (.cake-footer wraps #cake-prompt + #cake-controls) */
+.cake-footer {
+  position: fixed;
+  left: 50%;
+  bottom: calc(clamp(12px, 2.2vh, 22px) + var(--intro-safe-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.08rem;
+  border-radius: 22px;
+  background: rgba(252, 248, 238, 0.88);
+  border: 1px solid rgba(138, 122, 92, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 12px 32px rgba(38, 60, 48, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  pointer-events: auto;
+  z-index: 4;
+  transition:
+    opacity 420ms ease,
+    transform 460ms cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+
+#cake-prompt,
+.cake-prompt,
+.cake-prompt-hint,
+#cake-prompt .cake-hint {
+  margin: 0;
+  font-family: var(--intro-font-sans);
+  font-size: clamp(0.75rem, 1.6vw, 0.84rem);
+  font-weight: 500;
+  color: var(--intro-ink-soft);
+  text-align: center;
+  line-height: 1.35;
+}
+
+#cake-controls,
+.cake-prompt-row,
+.cake-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+/* Subtle Skip Escape Hatch */
+#cake-skip-btn {
+  position: fixed;
+  right: calc(16px + var(--intro-safe-right));
+  bottom: calc(16px + var(--intro-safe-bottom));
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  min-height: 40px;
+  padding: 0.45rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid rgba(54, 86, 67, 0.24);
+  background: rgba(252, 248, 238, 0.82);
+  color: #365042;
+  font-family: var(--intro-font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.92;
+  z-index: 5;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(28, 48, 38, 0.12);
+  transition: opacity 280ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+#cake-skip-btn[hidden],
+#cake-skip-btn.is-hidden {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#cake-skip-btn:hover {
+  opacity: 1;
+  background: rgba(255, 252, 245, 0.96);
+  color: var(--intro-ink);
+}
+
+/* ==========================================================================
+   Responsive Mobile Portrait (e.g., 390x844)
+   ========================================================================== */
+@media (max-width: 600px) {
+  #intro-audio-btn {
+    top: calc(12px + var(--intro-safe-top));
+    right: calc(12px + var(--intro-safe-right));
+    min-height: 40px;
+    padding: 0.44rem 0.86rem;
+    font-size: 0.78rem;
+  }
+
+  #act2-card,
+  #act2-popup {
+    width: calc(100vw - 28px);
+    padding: 1.75rem 1.25rem 1.45rem;
+    margin-top: 66px;
+  }
+
+  .act2-actions,
+  #act2-card .actions,
+  #act2-popup .actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.58rem;
+  }
+
+  #act2-yes-btn,
+  #act2-maybe-btn {
+    width: 100%;
+  }
+
+  #cake-banner {
+    top: calc(14px + var(--intro-safe-top));
+    padding: 0.5rem 1rem;
+  }
+
+  #cake-banner h1,
+  #cake-banner h2,
+  #cake-banner .cake-banner-title {
+    font-size: clamp(1.48rem, 7vw, 1.95rem);
+  }
+
+  #pip-bubble {
+    left: 26%;
+    top: 446px;
+    max-width: 162px;
+    padding: 0.48rem 0.72rem;
+    font-size: 0.74rem;
+    border-radius: 13px 13px 13px 4px;
+  }
+
+  #pip-bubble::after {
+    right: 18px;
+    width: 10px;
+    height: 10px;
+    bottom: -6px;
+  }
+
+  .cake-footer {
+    width: calc(100vw - 22px);
+    bottom: calc(62px + var(--intro-safe-bottom));
+    padding: 0.62rem 0.85rem;
+    border-radius: 18px;
+    gap: 0.44rem;
+  }
+
+  #cake-controls,
+  .cake-prompt-row,
+  .cake-controls {
+    width: 100%;
+    gap: 0.42rem;
+  }
+
+  #cake-blow-btn {
+    min-height: 44px;
+    padding: 0.62rem 1.05rem;
+    font-size: 0.86rem;
+    flex: 1 1 auto;
+  }
+
+  #cake-mic-btn,
+  #cake-audio-btn {
+    min-height: 42px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  #cake-skip-btn {
+    right: 50%;
+    bottom: calc(12px + var(--intro-safe-bottom));
+    transform: translateX(50%);
+    font-size: 0.76rem;
+    min-height: 40px;
+    padding: 0.4rem 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   Short Desktop Landscape Safety (e.g., 1280x640)
+   ========================================================================== */
+@media (max-height: 660px) and (min-width: 601px) {
+  #cake-banner {
+    top: calc(10px + var(--intro-safe-top));
+    padding: 0.38rem 1.4rem;
+  }
+
+  .cake-footer {
+    bottom: calc(10px + var(--intro-safe-bottom));
+    padding: 0.52rem 0.95rem;
+    gap: 0.36rem;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .intro-fern-left,
+  .intro-fern-right,
+  #act1-panel,
+  #act1-card,
+  #act1-idle-hint.is-visible,
+  #act1-idle-hint:not([hidden]):not(.is-hidden),
+  #act2-card,
+  #act2-popup,
+  #act2-card.is-nudged,
+  #act2-popup.is-nudged,
+  #pip-peek .pip-ear-left,
+  #pip-peek .pip-ear-right,
+  #pip-peek .pip-eyes,
+  #pip-peek.step-3,
+  #pip-peek.is-waving,
+  #pip-peek[data-peek="3"],
+  #act2-card[data-peek="3"] #pip-peek,
+  #act2-card[data-step="3"] #pip-peek,
+  #act2-peeking-pip .pip-ear-left,
+  #act2-peeking-pip .pip-ear-right,
+  #act2-peeking-pip .pip-eyes,
+  #act2-peeking-pip.step-3,
+  #act2-peeking-pip.is-waving,
+  #act2-popup[data-step="3"] #act2-peeking-pip,
+  #cake-mic-btn.is-active,
+  .intro-petal {
+    animation: none !important;
+  }
+
+  #act1-idle-hint.is-visible,
+  #act1-idle-hint:not([hidden]):not(.is-hidden) {
+    opacity: 0.85;
+  }
+
+  #act2-card,
+  #act2-popup {
+    transform: none;
+  }
+
+  #pip-peek.step-3,
+  #pip-peek.is-waving,
+  #pip-peek[data-peek="3"],
+  #act2-card[data-peek="3"] #pip-peek,
+  #act2-card[data-step="3"] #pip-peek,
+  #act2-peeking-pip.step-3,
+  #act2-peeking-pip.is-waving,
+  #act2-popup[data-step="3"] #act2-peeking-pip {
+    opacity: 0;
+  }
+
+  #intro-layer,
+  #act1-panel,
+  #act1-card,
+  #pip-peek,
+  #act2-peeking-pip,
+  #cake-hud,
+  #cake-banner,
+  #pip-bubble,
+  .cake-footer,
+  #cake-skip-btn,
+  #act2-yes-btn,
+  #act2-maybe-btn,
+  #cake-blow-btn,
+  #cake-mic-btn,
+  #intro-audio-btn,
+  #cake-audio-btn {
+    transition-duration: 160ms !important;
+  }
+}

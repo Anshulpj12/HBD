@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#26423A">
+  <meta name="description" content="A quiet birthday meadow garden made for Dipti.">
+  <title>Happy Birthday, Dipti</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2326423A'/%3E%3Cpath d='M32 48c0-6 2-12 2-16' stroke='%23A9D5BA' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M32 42c-7-1-12-5-14-11 7 0 12 4 14 11z' fill='%2379AD89'/%3E%3Cpath d='M33 44c6-2 10-6 12-11-6 0-10 4-12 11z' fill='%23A9D5BA'/%3E%3Cellipse cx='32' cy='24' rx='13' ry='15' fill='%23F4A599'/%3E%3Cpath d='M25 14c-3 4-4 10-2 16 1-7 4-12 8-16-2-1-4-1-6 0z' fill='%23FCE9B6' opacity='0.78'/%3E%3Ccircle cx='32' cy='40' r='2.4' fill='%23D49E3B'/%3E%3Ccircle cx='49' cy='15' r='3' fill='%23FBE9B8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/intro.css">
+  <link rel="stylesheet" href="styles/world.css">
+  <link rel="stylesheet" href="styles/print.css" media="print">
+</head>
+<body>
+  <main id="stage" class="stage" aria-label="Dipti's birthday garden">
+    <canvas id="world-canvas" class="stage-canvas world-canvas" tabindex="0" aria-label="Interactive birthday meadow garden"></canvas>
+    <canvas id="parachute-canvas" class="stage-canvas parachute-canvas" aria-hidden="true"></canvas>
+
+    <section id="intro-layer" class="intro-layer" aria-label="Opening birthday surprise">
+      <div class="intro-backdrop" aria-hidden="true">
+        <div class="intro-fern intro-fern-left"></div>
+        <div class="intro-fern intro-fern-right"></div>
+        <div class="intro-pollen" id="intro-pollen"></div>
+      </div>
+
+      <button id="intro-audio-btn" type="button" class="intro-audio-btn" aria-pressed="false" aria-label="Toggle soft music">
+        <span class="intro-audio-dot" aria-hidden="true"></span>
+        <span class="intro-audio-label">Sound off</span>
+      </button>
+
+      <div id="act1-panel" class="act1-panel">
+        <p class="intro-eyebrow">a small quiet question</p>
+        <h1 id="act1-question" class="intro-question">What is today?</h1>
+        <p id="act1-idle-hint" class="intro-idle-hint" hidden>tap anywhere or press Enter</p>
+      </div>
+
+      <div id="act2-card" class="act2-card" role="dialog" aria-modal="false" aria-labelledby="act2-title" aria-describedby="act2-body" hidden>
+        <div id="pip-peek" class="pip-peek" aria-hidden="true">
+          <svg class="pip-peek-svg" viewBox="0 0 180 96" width="180" height="96" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(64 46)">
+              <g class="pip-ear pip-ear-left">
+                <ellipse cx="-10" cy="-22" rx="11" ry="26" transform="rotate(-14 -10 -22)" fill="#FCF8F0" stroke="#E5D9C6" stroke-width="1.6"/>
+                <ellipse cx="-10" cy="-21" rx="5.5" ry="17" transform="rotate(-14 -10 -21)" fill="#F4A599" opacity="0.88"/>
+              </g>
+            </g>
+            <g transform="translate(116 46)">
+              <g class="pip-ear pip-ear-right">
+                <ellipse cx="10" cy="-22" rx="11" ry="26" transform="rotate(14 10 -22)" fill="#FCF8F0" stroke="#E5D9C6" stroke-width="1.6"/>
+                <ellipse cx="10" cy="-21" rx="5.5" ry="17" transform="rotate(14 10 -21)" fill="#F4A599" opacity="0.88"/>
+              </g>
+            </g>
+            <g class="pip-head">
+              <ellipse cx="90" cy="68" rx="44" ry="30" fill="#FCF8F0" stroke="#E5D9C6" stroke-width="1.6"/>
+              <ellipse cx="66" cy="70" rx="8" ry="4.5" fill="#F2B6B0" opacity="0.55"/>
+              <ellipse cx="114" cy="70" rx="8" ry="4.5" fill="#F2B6B0" opacity="0.55"/>
+              <g class="pip-eyes">
+                <ellipse cx="75" cy="61" rx="4.2" ry="5" fill="#2A2421"/>
+                <circle cx="76.5" cy="59.3" r="1.5" fill="#FFFFFF"/>
+                <ellipse cx="105" cy="61" rx="4.2" ry="5" fill="#2A2421"/>
+                <circle cx="106.5" cy="59.3" r="1.5" fill="#FFFFFF"/>
+              </g>
+              <path d="M86 68 Q90 71 94 68" fill="none" stroke="#6E564F" stroke-width="1.8" stroke-linecap="round"/>
+              <polygon points="90,68 86.5,64.8 93.5,64.8" fill="#E9918C"/>
+            </g>
+            <g class="pip-wave pip-paw-wave">
+              <ellipse cx="144" cy="72" rx="9" ry="13" transform="rotate(24 144 72)" fill="#FCF8F0" stroke="#E5D9C6" stroke-width="1.5"/>
+              <circle cx="142" cy="65" r="2.2" fill="#F4B2AB" opacity="0.72"/>
+            </g>
+            <g class="pip-paws">
+              <ellipse cx="58" cy="91" rx="11" ry="6.5" fill="#FCF8F0" stroke="#E5D9C6" stroke-width="1.5"/>
+              <ellipse cx="122" cy="91" rx="11" ry="6.5" fill="#FCF8F0" stroke="#E5D9C6" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="act2-card-inner">
+          <p class="act2-kicker">special delivery · parcel #01</p>
+          <h2 id="act2-title" class="act2-title">You wanna know?</h2>
+          <p id="act2-body" class="act2-body">Take a guess… or let a very dedicated bunny show you.</p>
+          <div class="act2-actions">
+            <button id="act2-yes-btn" type="button" class="btn-primary">Yes, tell me</button>
+            <button id="act2-maybe-btn" type="button" class="btn-secondary">Hmm… maybe?</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cake-hud" class="cake-hud" aria-label="Birthday cake celebration" hidden>
+      <header id="cake-banner" class="cake-banner" hidden>
+        <p class="cake-banner-eyebrow">a birthday garden for you</p>
+        <h2 class="cake-banner-title">Happy Birthday, Dipti</h2>
+      </header>
+      <div id="pip-bubble" class="pip-bubble" role="status" aria-live="polite" hidden></div>
+      <div id="candle-buttons" class="candle-buttons" role="group" aria-label="Birthday candles"></div>
+      <div class="cake-footer">
+        <p id="cake-prompt" class="cake-prompt">Click, swipe across the flames, or press Space to blow out the candles</p>
+        <div id="cake-controls" class="cake-controls"></div>
+        <button id="cake-skip-btn" type="button" class="cake-skip-btn" hidden>Skip to the meadow →</button>
+      </div>
+    </section>
+
+    <div id="world-hud" class="world-hud" hidden></div>
+    <div id="interact-prompt" class="interact-prompt" hidden></div>
+    <div id="joystick-zone" class="joystick-zone" aria-hidden="true" hidden></div>
+    <div id="transition-curtain" class="transition-curtain" aria-hidden="true"></div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-relevant="additions"></div>
+  <div id="modal-root" class="modal-root"></div>
+  <section id="print-keepsake" class="print-only" aria-hidden="true"></section>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#182B26;color:#FBF6EC;font-family:Georgia,serif;text-align:center;">
+      <p>Happy Birthday, Dipti! Please enable JavaScript to open your interactive meadow garden.</p>
+    </div>
+  </noscript>
+
+  <script src="js/namespace.js"></script>
+  <script src="js/rng.js"></script>
+  <script src="js/data-content.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/art-svg.js"></script>
+  <script src="js/collision.js"></script>
+  <script src="js/world-gen.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scene-parachute.js"></script>
+  <script src="js/world-render.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/ui-overlays.js"></script>
+  <script src="js/state-machine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

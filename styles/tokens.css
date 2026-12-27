@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Dipti's Birthday Sanctuary — Botanical Tokens & Base Styles
+   Zero external fonts or CDN dependencies. High-contrast storybook craft.
+   ========================================================================== */
+
+:root {
+  /* Editorial Zero-CDN Typography */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+  --font-ui: 'Optima', 'Avenir Next', 'Segoe UI', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+  --font-stamp: 'SFMono-Regular', ui-monospace, 'Cascadia Mono', 'Menlo', 'Consolas', monospace;
+
+  /* Core Parchment, Ink & Berry-Rose Accents */
+  --parchment: #FBF6EC;
+  --parchment-warm: #F5ECD9;
+  --parchment-deep: #ECE0C6;
+  --parchment-edge: #DFCFAF;
+  --parchment-glass: rgba(251, 246, 236, 0.90);
+
+  --ink: #1E3326;
+  --ink-soft: #3D5546;
+  --ink-muted: #586F5F;
+  --ink-on-dark: #FBF6EC;
+  --ink-on-dark-soft: rgba(251, 246, 236, 0.78);
+
+  --berry: #B33E57;
+  --berry-hover: #9E334B;
+  --berry-active: #84273C;
+  --berry-soft: #F7DDE3;
+  --berry-ink: #FFFDF9;
+
+  /* Studio-Ghibli Botanical Core Palette */
+  --dawn-deep: #182B26;
+  --dawn-mid: #26423A;
+  --dawn-sage: #496B59;
+  --fern-dark: #1A3329;
+  --fern-mid: #2E5242;
+
+  --sage: #5E8B6B;
+  --sage-light: #A9D5BA;
+  --sage-soft: #DCE9DC;
+  --sage-deep: #2C4A3A;
+  --moss: #6C8E59;
+  --meadow-light: #A9CF8E;
+  --meadow-mid: #88B572;
+  --meadow-deep: #608E57;
+  --path-cream: #E7D8B8;
+  --path-edge: #D2C09C;
+
+  --gold: #D49E3B;
+  --gold-bright: #F3CA68;
+  --gold-soft: #FCE9B6;
+  --coral: #F4A599;
+  --coral-deep: #D97A6E;
+  --blush: #F2C1CF;
+  --sky-pastel: #B9DCE8;
+  --lavender: #B6A3D6;
+  --cream-bunny: #FCF8F0;
+  --wood: #9B7452;
+  --wood-dark: #6E4F36;
+
+  /* Mood Palette — Morning Meadow */
+  --mood-morning-sky-top: #CDE6E9;
+  --mood-morning-sky-mid: #EFF6E8;
+  --mood-morning-sky-bottom: #FCF3DF;
+  --mood-morning-grass: #9AC882;
+  --mood-morning-water: #78B9C4;
+  --mood-morning-accent: #F6D88B;
+
+  /* Mood Palette — Golden Hour */
+  --mood-golden-sky-top: #E9C18D;
+  --mood-golden-sky-mid: #F9DCB0;
+  --mood-golden-sky-bottom: #FBEBD0;
+  --mood-golden-grass: #9CB464;
+  --mood-golden-water: #7BA4A8;
+  --mood-golden-accent: #F5B959;
+
+  /* Mood Palette — Peach Dusk */
+  --mood-peach-sky-top: #8A86A8;
+  --mood-peach-sky-mid: #DFAC9F;
+  --mood-peach-sky-bottom: #F8D4B4;
+  --mood-peach-grass: #6F9162;
+  --mood-peach-water: #698DA0;
+  --mood-peach-accent: #FFD294;
+
+  /* Mood Palette — Starlight Lanterns */
+  --mood-starlight-sky-top: #1C2D3E;
+  --mood-starlight-sky-mid: #2C4859;
+  --mood-starlight-sky-bottom: #47686B;
+  --mood-starlight-grass: #2E5245;
+  --mood-starlight-water: #294D5C;
+  --mood-starlight-accent: #FFD98A;
+
+  /* Active mood defaults (can be overridden via [data-mood] on root/stage) */
+  --ui-surface: var(--parchment);
+  --ui-surface-glass: var(--parchment-glass);
+  --ui-ink: var(--ink);
+  --ui-border: var(--parchment-edge);
+  --focus-ring: var(--berry);
+  --focus-ring-dark: #F3CA68;
+
+  /* Spacing & Layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Storybook Warm Elevation Shadows */
+  --shadow-soft: 0 6px 18px rgba(24, 43, 38, 0.14);
+  --shadow-card: 0 18px 46px rgba(18, 34, 29, 0.24), 0 3px 10px rgba(18, 34, 29, 0.10);
+  --shadow-float: 0 10px 28px rgba(18, 34, 29, 0.18);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
+  /* Motion Curves */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-med: 340ms;
+  --dur-slow: 720ms;
+
+  /* Safe-area Insets */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Layering Stack (single source of truth across intro.css & world.css) */
+  --z-world: 10;
+  --z-parachute: 20;
+  --z-world-hud: 30;
+  --z-cake-hud: 34;
+  --z-intro: 40;
+  --z-curtain: 50;
+  --z-modal: 70;
+  --z-toast: 90;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--dawn-deep);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--dawn-deep);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.world-canvas {
+  z-index: var(--z-world);
+}
+
+.parachute-canvas {
+  z-index: var(--z-parachute);
+  pointer-events: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Accessible Focus Ring (high contrast on both dark sage and warm parchment) */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(251, 246, 236, 0.72);
+}
+
+[data-mood="starlight"] :focus-visible {
+  outline-color: var(--focus-ring-dark);
+  box-shadow: 0 0 0 5px rgba(17, 27, 41, 0.65);
+}
+
+/* Screen-Reader Only Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Print-only Keepsake Container (hidden on screen) */
+.print-only {
+  display: none;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.12s !important;
+    scroll-behavior: auto !important;
+  }
+}
